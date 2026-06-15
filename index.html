@@ -1,31 +1,59 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Senhas Seguras</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personalizador de Senha</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="container">
-    <h1>🔐 Senhas Seguras</h1>
-    <p>Gere senhas fortes usando matemática e aleatoriedade</p>
+  <div class="card">
 
-    <label for="length">Tamanho da senha:</label>
-    <input type="number" id="length" min="4" max="64" value="12">
+    <h2>Personalize sua senha</h2>
 
-    <div class="options">
-      <label><input type="checkbox" id="numbers" checked> Números</label>
-      <label><input type="checkbox" id="symbols" checked> Símbolos</label>
+    <div class="grid">
+
+      <!-- ESQUERDA -->
+      <div class="box">
+        <h3>Número de caracteres</h3>
+
+        <div class="counter">
+          <button onclick="decrease()">-</button>
+          <span id="length">12</span>
+          <button onclick="increase()">+</button>
+        </div>
+      </div>
+
+      <!-- MEIO -->
+      <div class="box">
+        <h3>Características da senha</h3>
+
+        <label><input type="checkbox" id="upper" checked> Letras maiúsculas</label>
+        <label><input type="checkbox" id="lower" checked> Letras minúsculas</label>
+        <label><input type="checkbox" id="numbers"> Números</label>
+        <label><input type="checkbox" id="symbols"> Símbolos</label>
+      </div>
+
+      <!-- DIREITA -->
+      <div class="box">
+        <h3>Força da senha</h3>
+
+        <div class="strength-bar">
+          <div id="bar"></div>
+        </div>
+
+        <p id="strength-text">Fraca</p>
+      </div>
+
     </div>
 
-    <button onclick="generatePassword()">Gerar senha</button>
+    <button class="generate" onclick="generatePassword()">
+      Gerar senha
+    </button>
 
-    <div class="result">
-      <p id="output">Sua senha aparecerá aqui</p>
-      <button onclick="copyPassword()">Copiar</button>
-    </div>
+    <p id="output"></p>
+
   </div>
 
   <script src="script.js"></script>
