@@ -1,61 +1,243 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Personalizador de Senha</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Senhas</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#001b44;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:750px;
+    background:#002d6b;
+    padding:30px;
+    border-radius:12px;
+    color:white;
+}
+
+h1{
+    margin-bottom:30px;
+}
+
+.content{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:30px;
+}
+
+.length-box{
+    text-align:center;
+}
+
+.counter{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:15px;
+}
+
+.counter button{
+    width:40px;
+    height:40px;
+    border:none;
+    background:#0055c7;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.strength{
+    width:220px;
+}
+
+.bar{
+    width:100%;
+    height:12px;
+    background:#1f4d90;
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:10px;
+}
+
+.progress{
+    height:100%;
+    width:20%;
+    background:red;
+    transition:.3s;
+}
+
+.password{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    margin-bottom:20px;
+    border:none;
+    border-radius:5px;
+}
+
+.generate{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#00d84f;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
 </head>
 <body>
 
-  <div class="card">
+<div class="container">
 
-    <h2>Personalize sua senha</h2>
+    <h1>Personalize sua senha</h1>
 
-    <div class="grid">
+    <div class="content">
 
-      <!-- ESQUERDA -->
-      <div class="box">
-        <h3>Número de caracteres</h3>
+        <div class="length-box">
+            <h2>Número de caracteres</h2>
 
-        <div class="counter">
-          <button onclick="decrease()">-</button>
-          <span id="length">12</span>
-          <button onclick="increase()">+</button>
-        </div>
-      </div>
-
-      <!-- MEIO -->
-      <div class="box">
-        <h3>Características da senha</h3>
-
-        <label><input type="checkbox" id="upper" checked> Letras maiúsculas</label>
-        <label><input type="checkbox" id="lower" checked> Letras minúsculas</label>
-        <label><input type="checkbox" id="numbers"> Números</label>
-        <label><input type="checkbox" id="symbols"> Símbolos</label>
-      </div>
-
-      <!-- DIREITA -->
-      <div class="box">
-        <h3>Força da senha</h3>
-
-        <div class="strength-bar">
-          <div id="bar"></div>
+            <div class="counter">
+                <button id="menos">-</button>
+                <span id="tamanho">12</span>
+                <button id="mais">+</button>
+            </div>
         </div>
 
-        <p id="strength-text">Fraca</p>
-      </div>
+        <div class="options">
+            <h2>Características da senha</h2>
+
+            <label><input type="checkbox" id="upper" checked> Letras maiúsculas</label>
+            <label><input type="checkbox" id="lower"> Letras minúsculas</label>
+            <label><input type="checkbox" id="number"> Números</label>
+            <label><input type="checkbox" id="symbol"> Símbolos</label>
+        </div>
+
+        <div class="strength">
+            <h2>Força da senha</h2>
+
+            <div class="bar">
+                <div class="progress" id="barra"></div>
+            </div>
+
+            <p id="forca">Fraca</p>
+        </div>
 
     </div>
 
-    <button class="generate" onclick="generatePassword()">
-      Gerar senha
+    <input type="text" class="password" id="senha" readonly>
+
+    <button class="generate" onclick="gerarSenha()">
+        Gerar senha
     </button>
 
-    <p id="output"></p>
+</div>
 
-  </div>
+<script>
 
-  <script src="script.js"></script>
+let tamanho = 12;
+
+const tamanhoTexto = document.getElementById("tamanho");
+
+document.getElementById("mais").onclick = () =>{
+    tamanho++;
+    tamanhoTexto.innerText = tamanho;
+}
+
+document.getElementById("menos").onclick = () =>{
+    if(tamanho > 4){
+        tamanho--;
+        tamanhoTexto.innerText = tamanho;
+    }
+}
+
+function gerarSenha(){
+
+    let chars = "";
+
+    if(document.getElementById("upper").checked)
+        chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    if(document.getElementById("lower").checked)
+        chars += "abcdefghijklmnopqrstuvwxyz";
+
+    if(document.getElementById("number").checked)
+        chars += "0123456789";
+
+    if(document.getElementById("symbol").checked)
+        chars += "!@#$%&*()-_=+";
+
+    if(chars === ""){
+        alert("Selecione pelo menos uma opção.");
+        return;
+    }
+
+    let senha = "";
+
+    for(let i=0;i<tamanho;i++){
+        senha += chars[Math.floor(Math.random()*chars.length)];
+    }
+
+    document.getElementById("senha").value = senha;
+
+    atualizarForca();
+}
+
+function atualizarForca(){
+
+    let pontos = 0;
+
+    if(document.getElementById("upper").checked) pontos++;
+    if(document.getElementById("lower").checked) pontos++;
+    if(document.getElementById("number").checked) pontos++;
+    if(document.getElementById("symbol").checked) pontos++;
+
+    if(tamanho >= 12) pontos++;
+    if(tamanho >= 16) pontos++;
+
+    let barra = document.getElementById("barra");
+    let texto = document.getElementById("forca");
+
+    if(pontos <= 2){
+        barra.style.width = "25%";
+        barra.style.background = "red";
+        texto.innerText = "Fraca";
+    }
+    else if(pontos <= 4){
+        barra.style.width = "60%";
+        barra.style.background = "orange";
+        texto.innerText = "Média";
+    }
+    else{
+        barra.style.width = "100%";
+        barra.style.background = "lime";
+        texto.innerText = "Forte";
+    }
+}
+
+gerarSenha();
+
+</script>
+
 </body>
 </html>
