@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Senhas Seguras</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>🔐 Senhas Seguras</h1>
+    <p>Gere senhas fortes usando matemática e aleatoriedade</p>
+
+    <label for="length">Tamanho da senha:</label>
+    <input type="number" id="length" min="4" max="64" value="12">
+
+    <div class="options">
+      <label><input type="checkbox" id="numbers" checked> Números</label>
+      <label><input type="checkbox" id="symbols" checked> Símbolos</label>
+    </div>
+
+    <button onclick="generatePassword()">Gerar senha</button>
+
+    <div class="result">
+      <p id="output">Sua senha aparecerá aqui</p>
+      <button onclick="copyPassword()">Copiar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
